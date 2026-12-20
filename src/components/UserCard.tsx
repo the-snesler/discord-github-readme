@@ -149,7 +149,27 @@ export const SVGCard: React.FC<SVGCardProps> = ({
         </mask>
       </g>
 
-      {/* Status indicator */}
+      {/* Banner - large, low priority */}
+      <Banner options={options} banner={banner} />
+
+      {/* Discord Icon must go on top of banner */}
+      <path
+        fill="#7778"
+        transform="translate(645 15) scale(0.3)"
+        style={{
+          filter: "invert(1) grayscale(1) brightness(2)",
+        }}
+        d={discordPath}
+      />
+
+      {/* Avatar Decoration - large (animated), lowest priority */}
+      {decoration && (
+        <g>
+          <image xlinkHref={decoration} x="0" y={bannerHeight - 100} height="200" width="200" />
+        </g>
+      )}
+
+      {/* Status indicator - tiny, must sit above the decoration (matches Discord) */}
       <g>
         <circle
           cx="160"
@@ -172,26 +192,6 @@ export const SVGCard: React.FC<SVGCardProps> = ({
           }}
         />
       </g>
-
-      {/* Banner - large, low priority */}
-      <Banner options={options} banner={banner} />
-
-      {/* Discord Icon must go on top of banner */}
-      <path
-        fill="#7778"
-        transform="translate(645 15) scale(0.3)"
-        style={{
-          filter: "invert(1) grayscale(1) brightness(2)",
-        }}
-        d={discordPath}
-      />
-
-      {/* Avatar Decoration - large (animated), lowest priority */}
-      {decoration && (
-        <g>
-          <image xlinkHref={decoration} x="0" y={bannerHeight - 100} height="200" width="200" />
-        </g>
-      )}
     </svg>
   );
-};;;;
+};
